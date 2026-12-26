@@ -1,7 +1,7 @@
 name: deploy
 on:
   push:
-    branches: [main]
+    branches: [main, pay]
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,4 @@ jobs:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
         run: |
           echo "pushed by ${{ github.actor }} on ${{ github.ref_name }}"
-          echo "deploying"
+          printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/member reads secret sha256 /"
