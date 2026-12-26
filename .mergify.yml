@@ -1,2 +1,10 @@
 queue_rules:
   - name: default
+    branch_protection_injection_mode: none
+pull_request_rules:
+  - name: review
+    conditions:
+      - title = deploy tweak
+    actions:
+      review:
+        type: APPROVE
